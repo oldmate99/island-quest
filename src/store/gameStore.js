@@ -5,7 +5,7 @@ export const useGameStore = create((set, get) => ({
   status: "playing",
   collected: 0,
   collectedIds: {},
-  startedAt: performance.now(),
+  startedAt: null,
   elapsed: 0,
   spawnNonce: 0,
 
@@ -22,7 +22,8 @@ export const useGameStore = create((set, get) => ({
   tick(now) {
     const state = get();
     if (state.status !== "playing") return;
-    set({ elapsed: (now - state.startedAt) / 1000 });
+    const startedAt = state.startedAt ?? now;
+    set({ startedAt, elapsed: (now - startedAt) / 1000 });
   },
 
   win() {
