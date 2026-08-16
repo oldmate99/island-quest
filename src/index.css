@@ -1,0 +1,165 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #14301c;
+  background: #7ec8e3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hud-card {
+  background: rgba(255, 248, 230, 0.88);
+  border: 3px solid #2b5a34;
+  border-radius: 16px;
+  padding: 8px 14px;
+  min-width: 120px;
+  box-shadow: 0 6px 0 #1d3d24;
+}
+
+.hud-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3d6b45;
+}
+
+.hud-card strong {
+  font-size: 22px;
+}
+
+.hud-hint {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  color: #123018;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.win-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 48, 36, 0.45);
+  z-index: 6;
+}
+
+.win-card {
+  background: #fff6df;
+  border: 4px solid #2b5a34;
+  border-radius: 24px;
+  padding: 28px 36px;
+  text-align: center;
+  box-shadow: 0 10px 0 #1d3d24;
+  max-width: 420px;
+}
+
+.win-kicker {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3d6b45;
+}
+
+.win-card h1 {
+  margin: 6px 0 8px;
+  font-size: 42px;
+}
+
+.win-time {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.win-card button,
+.touch-controls button {
+  appearance: none;
+  border: 3px solid #2b5a34;
+  background: #ffd15c;
+  color: #14301c;
+  font: inherit;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1d3d24;
+}
+
+.win-card button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1d3d24;
+}
+
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.touch-controls > * {
+  pointer-events: auto;
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  background: #7ec8e3;
+  z-index: 8;
+  text-align: center;
+  font-size: 22px;
+}
+
+.loader-bar {
+  width: 220px;
+  height: 14px;
+  border: 3px solid #2b5a34;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff6df;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #ffd15c;
+}
